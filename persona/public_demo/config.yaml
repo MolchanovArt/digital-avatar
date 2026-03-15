@@ -1,0 +1,13 @@
+version: 0.1.0
+persona_id: "demo_avery"
+display_name: "Public demo persona"
+is_demo: true
+runtime_defaults:
+  default_response_language: "en"
+  allow_memory_writes: true
+  use_public_demo_fallback: true
+privacy:
+  owner_approval_required: true
+  store_private_files_outside_git: true
+  notes:
+    - "This is fictional demo data and is safe to keep in the public repository."

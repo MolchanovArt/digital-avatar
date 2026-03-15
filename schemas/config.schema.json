@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "version",
+    "persona_id",
+    "display_name",
+    "is_demo",
+    "runtime_defaults",
+    "privacy"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "persona_id": {
+      "type": "string"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "is_demo": {
+      "type": "boolean"
+    },
+    "runtime_defaults": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "default_response_language",
+        "allow_memory_writes",
+        "use_public_demo_fallback"
+      ],
+      "properties": {
+        "default_response_language": {
+          "type": "string"
+        },
+        "allow_memory_writes": {
+          "type": "boolean"
+        },
+        "use_public_demo_fallback": {
+          "type": "boolean"
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "owner_approval_required",
+        "store_private_files_outside_git",
+        "notes"
+      ],
+      "properties": {
+        "owner_approval_required": {
+          "type": "boolean"
+        },
+        "store_private_files_outside_git": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

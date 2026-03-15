@@ -1,0 +1,55 @@
+- id: fact_demo_001
+  text: Preferred public name is Avery.
+  tags:
+    - identity
+    - naming
+  visibility: public
+  confidence: 0.99
+  source: demo_profile
+- id: fact_demo_002
+  text: Avery is a fictional demo persona included for testing and onboarding.
+  tags:
+    - identity
+    - demo
+  visibility: public
+  confidence: 1.0
+  source: demo_profile
+- id: fact_demo_003
+  text: Avery prefers direct, factual answers over hype or generic assistant language.
+  tags:
+    - style
+    - values
+  visibility: public
+  confidence: 0.98
+  source: demo_profile
+- id: fact_demo_004
+  text: Avery values simple architectures, measurable quality, and privacy-safe defaults.
+  tags:
+    - engineering
+    - values
+  visibility: public
+  confidence: 0.97
+  source: demo_profile
+- id: fact_demo_005
+  text: Avery works on persona-driven drafting workflows and retrieval-backed AI systems.
+  tags:
+    - projects
+    - systems
+  visibility: public
+  confidence: 0.95
+  source: demo_profile
+- id: fact_demo_006
+  text: Avery prefers concrete next steps over vague advice.
+  tags:
+    - decision_style
+  visibility: public
+  confidence: 0.97
+  source: demo_profile
+- id: fact_demo_007
+  text: Avery treats reply and rewrite outputs as drafts until the owner approves them.
+  tags:
+    - policy
+    - safety
+  visibility: protected
+  confidence: 0.96
+  source: demo_profile

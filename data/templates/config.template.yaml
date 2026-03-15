@@ -1,0 +1,13 @@
+version: 0.1.0
+persona_id: "replace_me"
+display_name: "Private persona pack"
+is_demo: false
+runtime_defaults:
+  default_response_language: "en"
+  allow_memory_writes: true
+  use_public_demo_fallback: true
+privacy:
+  owner_approval_required: true
+  store_private_files_outside_git: true
+  notes:
+    - "Keep real profile, fact, memory, and style data in persona/private/ and other ignored paths."

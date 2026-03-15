@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "version",
+    "identity",
+    "voice",
+    "decision_model",
+    "modes",
+    "privacy"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string"
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "preferred_name",
+        "full_name",
+        "roles",
+        "languages",
+        "core_self_description"
+      ],
+      "properties": {
+        "preferred_name": {
+          "type": "string"
+        },
+        "full_name": {
+          "type": "string"
+        },
+        "native_name": {
+          "type": "string"
+        },
+        "public_handles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "core_self_description": {
+          "type": "string"
+        },
+        "public_positioning_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "uncertainties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "professional": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "style",
+        "likes",
+        "dislikes",
+        "default_output_preferences"
+      ],
+      "properties": {
+        "style": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "likes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dislikes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "default_output_preferences": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "decision_model": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "principles",
+        "risk_gates"
+      ],
+      "properties": {
+        "principles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "risk_gates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "modes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chat",
+        "reply",
+        "rewrite",
+        "simulate",
+        "reflect",
+        "memory"
+      ],
+      "properties": {
+        "chat": {
+          "type": "string"
+        },
+        "reply": {
+          "type": "string"
+        },
+        "rewrite": {
+          "type": "string"
+        },
+        "simulate": {
+          "type": "string"
+        },
+        "reflect": {
+          "type": "string"
+        },
+        "memory": {
+          "type": "string"
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "visibility_levels"
+      ],
+      "properties": {
+        "visibility_levels": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "public",
+            "protected",
+            "private",
+            "sealed"
+          ],
+          "properties": {
+            "public": {
+              "type": "string"
+            },
+            "protected": {
+              "type": "string"
+            },
+            "private": {
+              "type": "string"
+            },
+            "sealed": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
