@@ -1,7 +1,14 @@
 from __future__ import annotations
 
+from .schemas import FactRecord
 from .policy import risk_note_for_mode
 from .schemas import AgentMode, RetrievedItem
+
+
+def render_canonical_facts(facts: list[FactRecord]) -> str:
+    if not facts:
+        return "None."
+    return "\n".join(f"- ({fact.visibility.value}, confidence={fact.confidence:.2f}) {fact.text}" for fact in facts)
 
 
 def render_retrieved_items(items: list[RetrievedItem]) -> str:
@@ -41,6 +48,7 @@ def build_runtime_prompt(
     *,
     mode: AgentMode,
     profile: dict,
+    canonical_facts: list[FactRecord] | None = None,
     retrieved_items: list[RetrievedItem],
     recent_messages: list[dict],
     user_text: str,
@@ -106,6 +114,9 @@ not like a generic helpful assistant.
 
 ## Risk note
 {risk_note or "No special risk note for this mode."}
+
+## Canonical facts from persona pack
+{render_canonical_facts(canonical_facts or [])}
 
 ## Retrieved memory
 {render_retrieved_items(retrieved_items)}

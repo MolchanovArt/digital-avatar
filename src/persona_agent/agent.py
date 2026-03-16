@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from openai import OpenAI
 
-from .config import Settings
+from .config import Settings, require_openai_api_key
 from .memory import MemoryManager
 from .persona_loader import load_profile, resolve_persona_pack
 from .prompts import build_runtime_prompt
@@ -16,7 +16,14 @@ class PersonaAgent:
         self.persona_pack = resolve_persona_pack(settings)
         self.store = SQLiteStore(settings.persona_agent_db_path)
         self.memory = MemoryManager(settings, self.store)
-        self.client = OpenAI(api_key=settings.openai_api_key)
+        self._client: OpenAI | None = None
+
+    @property
+    def client(self) -> OpenAI:
+        if self._client is None:
+            api_key = require_openai_api_key(self.settings)
+            self._client = OpenAI(api_key=api_key)
+        return self._client
 
     def profile_summary(self) -> str:
         profile = load_profile(self.persona_pack.profile_path)
@@ -50,6 +57,7 @@ class PersonaAgent:
         runtime_prompt = build_runtime_prompt(
             mode=mode,
             profile=profile,
+            canonical_facts=[],
             retrieved_items=retrieved_items,
             recent_messages=recent_messages,
             user_text=user_text,

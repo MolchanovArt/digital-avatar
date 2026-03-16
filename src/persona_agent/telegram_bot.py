@@ -6,7 +6,7 @@ from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandler, filters
 
 from .agent import PersonaAgent
-from .config import get_settings
+from .config import get_settings, require_openai_api_key
 from .schemas import AgentMode
 
 logging.basicConfig(level=logging.INFO)
@@ -83,6 +83,7 @@ def main() -> None:
     settings = get_settings()
     if not settings.telegram_bot_token:
         raise RuntimeError("TELEGRAM_BOT_TOKEN is not set.")
+    require_openai_api_key(settings, command_hint="python -m persona_agent.telegram_bot")
 
     agent = PersonaAgent(settings)
     agent.store.init()

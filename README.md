@@ -5,6 +5,7 @@ A minimal starter kit for building a privacy-safe persona agent with:
 - plain Python runtime code,
 - SQLite memory,
 - local private persona packs outside git,
+- a minimal local CLI for smoke testing,
 - tracked templates and a fictional demo persona for onboarding.
 
 This repository is intentionally conservative. It is not a framework showcase, a multi-agent platform, or a hosted service skeleton.
@@ -55,7 +56,29 @@ python scripts/validate_persona.py
 
 This creates `persona/private/profile.yaml`, `facts.yaml`, and `config.yaml` from templates without overwriting existing files.
 
-### 4. Bootstrap local memory
+### 4. Run the local CLI MVP
+
+Chat:
+
+```bash
+python -m persona_agent chat --message "What kind of system are you trying to build?"
+```
+
+Rewrite:
+
+```bash
+python -m persona_agent rewrite --text "Thanks for the note. I will think about it."
+```
+
+The CLI prints:
+- which persona source was resolved for `profile`, `facts`, and `config`
+- which files were used
+- the runtime note explaining whether the source was `private`, `public_demo`, or `template`
+- the model response
+
+If you have not initialized `persona/private/` yet, the CLI falls back to `persona/public_demo/`. If `OPENAI_API_KEY` is missing, it exits cleanly with a short setup hint instead of a stack trace.
+
+### 5. Bootstrap local memory and retrieval (optional)
 
 ```bash
 python scripts/bootstrap.py
@@ -68,14 +91,16 @@ By default the loader prefers:
 
 If no private pack exists yet, the starter falls back to the public demo persona instead of crashing.
 
-### 5. Run tests and evals
+This step seeds canonical facts into SQLite for retrieval-heavy paths. The local CLI MVP does not require it.
+
+### 6. Run tests and evals
 
 ```bash
 pytest -q
 python scripts/run_evals.py
 ```
 
-### 6. Run the Telegram bot
+### 7. Run the Telegram bot
 
 ```bash
 python -m persona_agent.telegram_bot
@@ -111,11 +136,10 @@ memory/
 The runtime path stays intentionally small:
 
 1. load profile + facts from the resolved persona pack
-2. retrieve relevant canonical facts and episodic memory
-3. assemble a prompt
-4. call the OpenAI Responses API
-5. optionally extract/store memory
-6. return the draft
+2. assemble a prompt for local CLI chat/rewrite
+3. call the OpenAI Responses API
+4. optionally seed/retrieve memory through SQLite-backed paths
+5. return the draft
 
 LangGraph is documented as a later upgrade path, not the default.
 
@@ -124,6 +148,7 @@ LangGraph is documented as a later upgrade path, not the default.
 Included:
 - one persona-agent runtime path
 - OpenAI model calls
+- local CLI chat and rewrite entrypoints
 - SQLite-backed memory
 - privacy-aware visibility tiers
 - Telegram bot entrypoint
