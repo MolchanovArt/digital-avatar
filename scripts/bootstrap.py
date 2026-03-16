@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from persona_agent.config import get_settings
+from persona_agent.config import MissingOpenAIAPIKeyError, get_settings, require_openai_api_key
 from persona_agent.memory import MemoryManager
 from persona_agent.persona_loader import resolve_persona_pack
 from persona_agent.storage import SQLiteStore
@@ -10,6 +10,11 @@ from persona_agent.storage import SQLiteStore
 
 def main() -> None:
     settings = get_settings()
+    try:
+        require_openai_api_key(settings, command_hint="python scripts/bootstrap.py")
+    except MissingOpenAIAPIKeyError as exc:
+        print(exc)
+        raise SystemExit(1) from exc
     persona_pack = resolve_persona_pack(settings)
 
     db_path = Path(settings.persona_agent_db_path)

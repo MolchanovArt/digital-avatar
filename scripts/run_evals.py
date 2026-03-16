@@ -6,7 +6,7 @@ from pathlib import Path
 from openai import OpenAI
 
 from persona_agent.agent import PersonaAgent
-from persona_agent.config import get_settings
+from persona_agent.config import MissingOpenAIAPIKeyError, get_settings, require_openai_api_key
 from persona_agent.schemas import AgentMode
 
 
@@ -48,8 +48,13 @@ Model output:
 
 def main() -> None:
     settings = get_settings()
+    try:
+        api_key = require_openai_api_key(settings, command_hint="python scripts/run_evals.py")
+    except MissingOpenAIAPIKeyError as exc:
+        print(exc)
+        raise SystemExit(1) from exc
     agent = PersonaAgent(settings)
-    client = OpenAI(api_key=settings.openai_api_key)
+    client = OpenAI(api_key=api_key)
     cases = load_cases()
 
     total = 0

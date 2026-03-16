@@ -6,14 +6,19 @@ from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+class MissingOpenAIAPIKeyError(RuntimeError):
+    pass
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
         case_sensitive=False,
+        populate_by_name=True,
     )
 
-    openai_api_key: str
+    openai_api_key: str | None = None
     openai_model: str = "gpt-5.4"
     openai_fast_model: str = "gpt-5-mini-2025-08-07"
     openai_embedding_model: str = "text-embedding-3-small"
@@ -61,3 +66,24 @@ class Settings(BaseSettings):
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
     return Settings()
+
+
+def missing_openai_api_key_message(command_hint: str = 'python -m persona_agent chat --message "Hello"') -> str:
+    return "\n".join(
+        [
+            "OPENAI_API_KEY is not set.",
+            "Add it to .env or export it in your shell, then rerun:",
+            "  export OPENAI_API_KEY=...",
+            f"  {command_hint}",
+        ]
+    )
+
+
+def require_openai_api_key(
+    settings: Settings,
+    *,
+    command_hint: str = 'python -m persona_agent chat --message "Hello"',
+) -> str:
+    if settings.openai_api_key:
+        return settings.openai_api_key
+    raise MissingOpenAIAPIKeyError(missing_openai_api_key_message(command_hint))

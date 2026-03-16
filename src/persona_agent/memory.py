@@ -6,7 +6,7 @@ from pathlib import Path
 import yaml
 from openai import OpenAI
 
-from .config import Settings
+from .config import Settings, require_openai_api_key
 from .policy import allow_visibility
 from .schemas import (
     AgentMode,
@@ -25,7 +25,14 @@ class MemoryManager:
     def __init__(self, settings: Settings, store: SQLiteStore):
         self.settings = settings
         self.store = store
-        self.client = OpenAI(api_key=settings.openai_api_key)
+        self._client: OpenAI | None = None
+
+    @property
+    def client(self) -> OpenAI:
+        if self._client is None:
+            api_key = require_openai_api_key(self.settings, command_hint="python scripts/bootstrap.py")
+            self._client = OpenAI(api_key=api_key)
+        return self._client
 
     def embed_texts(self, texts: list[str]) -> list[list[float]]:
         if not texts:

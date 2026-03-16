@@ -45,7 +45,8 @@ def main() -> None:
     print("\nNext steps:")
     print("1. Edit persona/private/profile.yaml, facts.yaml, and config.yaml.")
     print("2. Run: python scripts/validate_persona.py")
-    print("3. Run: python scripts/bootstrap.py")
+    print('3. Smoke test locally: python -m persona_agent chat --message "Hello"')
+    print("4. Optional: run python scripts/bootstrap.py for retrieval and memory features")
 
 
 if __name__ == "__main__":
